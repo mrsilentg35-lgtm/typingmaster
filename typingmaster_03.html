@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeMaster Pro - Ultimate Edition</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap');
+
+        :root {
+            /* Default Theme */
+            --bg-color: #1e1e2e;
+            --container-bg: rgba(43, 43, 64, 0.7);
+            --text-color: #e0e0e0;
+            --accent-color: #7aa2f7;
+            --success-color: #9ece6a;
+            --error-color: #f7768e;
+            --key-bg: #414868;
+            --key-text: #c0caf5;
+            --key-active: #bb9af7;
+            --key-active-text: #1a1b26;
+            --particle-color: #7aa2f7;
+            --game-font-size: 1.5rem;
+        }
+
+        /* Themes */
+        [data-theme="matrix"] {
+            --bg-color: #000000; --container-bg: rgba(0, 20, 0, 0.9); --text-color: #00ff00;
+            --accent-color: #00ff00; --success-color: #ccffcc; --error-color: #ff0000;
+            --key-bg: #003300; --key-text: #00ff00; --key-active: #00cc00; --key-active-text: #000; --particle-color: #00ff00;
+        }
+
+        [data-theme="royal"] {
+            --bg-color: #1a1a1a; --container-bg: rgba(30, 20, 10, 0.9); --text-color: #f0e6d2;
+            --accent-color: #ffd700; --success-color: #daa520; --error-color: #cd5c5c;
+            --key-bg: #333; --key-text: #ffd700; --key-active: #ffec8b; --key-active-text: #000; --particle-color: #ffd700;
+        }
+        [data-theme="neon"] {
+            --bg-color: #000000; --container-bg: rgba(17, 17, 17, 0.9); --text-color: #ffffff;
+            --accent-color: #ff00ff; --success-color: #00ff00; --error-color: #ff0000;
+            --key-bg: #222; --key-text: #00ffff; --key-active: #ff00ff; --key-active-text: #000; --particle-color: #00ff00;
+        }
+        [data-theme="ocean"] {
+            --bg-color: #0f172a; --container-bg: rgba(30, 41, 59, 0.9); --text-color: #f1f5f9;
+            --accent-color: #38bdf8; --success-color: #4ade80; --error-color: #f87171;
+            --key-bg: #334155; --key-text: #e2e8f0; --key-active: #0ea5e9; --key-active-text: #fff; --particle-color: #38bdf8;
+        }
+        
+        /* Liquid Glass Theme - iOS Style */
+        [data-theme="liquid-glass"] {
+            --bg-color: #000000; 
+            --container-bg: rgba(26, 26, 46, 0.6); 
+            --text-color: #ffffff;
+            --accent-color: #7c4dff; 
+            --success-color: #00e676; 
+            --error-color: #ff5252;
+            --key-bg: rgba(45, 45, 68, 0.7); 
+            --key-text: #ffffff; 
+            --key-active: #7c4dff; 
+            --key-active-text: #fff; 
+            --particle-color: #7c4dff;
+        }
+        
+        /* Liquid Glass Special Effects */
+        [data-theme="liquid-glass"] .live-bg {
+            background: #000000;
+        }
+        
+        [data-theme="liquid-glass"] .bg-orb {
+            opacity: 0.8;
+            filter: blur(100px);
+        }
+        
+        [data-theme="liquid-glass"] .orb-1 {
+            background: linear-gradient(135deg, #1a237e, #4a148c);
+            animation: liquidFloat1 15s infinite ease-in-out;
+        }
+        
+        [data-theme="liquid-glass"] .orb-2 {
+            background: linear-gradient(135deg, #ff6f00, #d32f2f);
+            animation: liquidFloat2 18s infinite ease-in-out;
+        }
+        
+        [data-theme="liquid-glass"] .orb-3 {
+            background: linear-gradient(135deg, #7c4dff, #e040fb);
+            animation: liquidFloat3 20s infinite ease-in-out;
+        }
+        
+        @keyframes liquidFloat1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 40px) scale(0.9); }
+            75% { transform: translate(30px, 20px) scale(1.05); }
+        }
+        
+        @keyframes liquidFloat2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-40px, 30px) scale(1.15); }
+            66% { transform: translate(40px, -20px) scale(0.85); }
+        }
+        
+        @keyframes liquidFloat3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            20% { transform: translate(30px, 50px) scale(1.1); }
+            40% { transform: translate(-30px, -30px) scale(0.95); }
+            60% { transform: translate(50px, -10px) scale(1.05); }
+            80% { transform: translate(-20px, 30px) scale(0.9); }
+        }
+        
+        [data-theme="liquid-glass"] .card,
+        [data-theme="liquid-glass"] .lesson-btn,
+        [data-theme="liquid-glass"] .text-display-container,
+        [data-theme="liquid-glass"] .keyboard,
+        [data-theme="liquid-glass"] header {
+            background: rgba(26, 26, 46, 0.5);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        [data-theme="liquid-glass"] .key {
+            background: rgba(45, 45, 68, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        [data-theme="liquid-glass"] .key.next-key-glow {
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 20px rgba(124, 77, 255, 0.5),
+                        0 0 40px rgba(124, 77, 255, 0.2),
+                        inset 0 0 15px rgba(124, 77, 255, 0.15);
+        }
+        
+        [data-theme="liquid-glass"] .key.active {
+            background: linear-gradient(135deg, rgba(124, 77, 255, 0.8), rgba(224, 64, 251, 0.8));
+            box-shadow: 0 0 25px rgba(124, 77, 255, 0.6),
+                        0 0 50px rgba(124, 77, 255, 0.3);
+        }
+        
+        [data-theme="liquid-glass"] .card:hover,
+        [data-theme="liquid-glass"] .lesson-btn:hover {
+            background: rgba(45, 45, 68, 0.7);
+            border-color: rgba(124, 77, 255, 0.5);
+            box-shadow: 0 10px 40px rgba(124, 77, 255, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        
+        [data-theme="liquid-glass"] .char.current {
+            background: rgba(124, 77, 255, 0.2);
+            border-bottom: 3px solid var(--accent-color);
+            box-shadow: 0 0 10px rgba(124, 77, 255, 0.3);
+        }
+        
+        [data-theme="liquid-glass"] .char.correct {
+            text-shadow: 0 0 10px var(--success-color);
+        }
+        
+        [data-theme="liquid-glass"] .logo {
+            text-shadow: 0 0 20px rgba(124, 77, 255, 0.7);
+        }
+
+
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--bg-color); color: var(--text-color);
+            display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+            overflow-x: hidden; transition: background-color 0.5s; position: relative;
+        }
+
+        /* Live Wallpaper */
+        .live-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1e1e2e);
+            background-size: 400% 400%; animation: gradientBG 15s ease infinite; z-index: -2;
+        }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .bg-orb { position: absolute; border-radius: 50%; filter: blur(80px); z-index: -1; opacity: 0.6; animation: floatOrb 20s infinite ease-in-out; }
+        .orb-1 { width: 300px; height: 300px; background: #7aa2f7; top: 10%; left: 20%; animation-delay: 0s; }
+        .orb-2 { width: 400px; height: 400px; background: #bb9af7; bottom: 10%; right: 10%; animation-delay: -5s; }
+        .orb-3 { width: 250px; height: 250px; background: #7dcfff; top: 40%; left: 60%; animation-delay: -10s; }
+        @keyframes floatOrb { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(30px, -50px); } 66% { transform: translate(-20px, 20px); } }
+
+        /* Header */
+        header {
+            width: 100%; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: var(--container-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent-color); cursor: pointer; text-shadow: 0 0 10px rgba(122, 162, 247, 0.5); }
+        .header-controls { display: flex; gap: 15px; align-items: center; }
+        select {
+            padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,0.3);
+            color: var(--text-color); border: 1px solid var(--accent-color); cursor: pointer;
+            font-family: inherit; outline: none; transition: 0.3s;
+        }
+        select:hover { background: rgba(0,0,0,0.5); }
+
+        /* Views */
+        #app-container { width: 100%; max-width: 1100px; padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 10; }
+        .view { display: none; animation: fadeIn 0.5s; width: 100%; }
+        .view.active { display: flex; flex-direction: column; align-items: center; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        h1, h2 { margin-bottom: 20px; text-align: center; text-shadow: 0 2px 10px rgba(0,0,0,0.5); font-family: 'Playfair Display', serif; }
+
+        /* Main Menu Enhancement */
+        .main-title {
+            font-size: 2.8rem; font-weight: bold; margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-color), #bb9af7, var(--success-color));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; animation: titleFloat 3s ease-in-out infinite;
+            text-shadow: none; position: relative;
+        }
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .main-subtitle {
+            color: #888; font-size: 1.1rem; margin-bottom: 30px;
+            animation: subtitleFade 1s ease-out 0.3s backwards;
+        }
+        @keyframes subtitleFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .name-area { animation: nameSlide 0.6s ease-out 0.5s backwards; }
+        @keyframes nameSlide {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; width: 90%; max-width: 900px; }
+        .card {
+            background: var(--container-bg); backdrop-filter: blur(10px); padding: 30px; border-radius: 16px;
+            text-align: center; border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            animation: cardPop 0.5s ease-out backwards;
+        }
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        @keyframes cardPop {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .card:hover { transform: translateY(-5px) scale(1.02); border-color: var(--accent-color); box-shadow: 0 10px 25px rgba(122, 162, 247, 0.2); background: rgba(255,255,255,0.05); }
+        .card h3 { color: var(--accent-color); margin-bottom: 10px; font-family: 'Cinzel', serif; } .card p { color: #aaa; font-size: 0.9rem; }
+
+        .lessons-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; width: 100%; margin-bottom: 20px; }
+        .lesson-btn {
+            background: var(--container-bg); backdrop-filter: blur(5px); color: var(--text-color);
+            border: 1px solid rgba(255,255,255,0.1); padding: 20px; border-radius: 12px;
+            cursor: pointer; font-size: 1.1rem; transition: 0.2s;
+        }
+        .lesson-btn:hover { background: var(--key-bg); color: var(--accent-color); border-color: var(--accent-color); }
+
+        .btn-back {
+            background: transparent; border: 1px solid var(--error-color); color: var(--error-color);
+            padding: 8px 20px; border-radius: 20px; cursor: pointer; margin-bottom: 20px; align-self: flex-start; transition: 0.3s; font-weight: 600;
+        }
+        .btn-back:hover { background: var(--error-color); color: white; box-shadow: 0 0 15px rgba(247, 118, 142, 0.4); }
+
+        /* Game Area */
+        .game-header { display: flex; justify-content: space-between; width: 100%; margin-bottom: 15px; align-items: center; }
+        .game-stats { display: flex; gap: 20px; font-size: 1.1rem; }
+        .stat-box span { color: var(--accent-color); font-weight: bold; }
+
+        .text-display-container {
+            width: 100%; background: var(--container-bg); backdrop-filter: blur(5px); padding: 30px;
+            border-radius: 15px; font-size: var(--game-font-size); line-height: 1.8; min-height: 150px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.2); position: relative; margin-bottom: 20px;
+            user-select: none; border: 1px solid rgba(255,255,255,0.05); transition: font-size 0.3s;
+            max-height: 250px; overflow-y: auto; scroll-behavior: smooth;
+        }
+
+        .text-display-container::-webkit-scrollbar { width: 8px; }
+        .text-display-container::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); border-radius: 4px; }
+        .text-display-container::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 4px; }
+        .text-display-container::-webkit-scrollbar-thumb:hover { background: var(--key-text); }
+
+        @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }
+        .shake { animation: shake 0.3s ease-in-out; border-color: var(--error-color) !important; }
+
+        .char { color: #777; transition: 0.1s; border-radius: 2px; padding: 0 1px; font-family: 'Inter', monospace; }
+        .char.correct { color: var(--success-color); text-shadow: 0 0 5px var(--success-color); }
+        .char.incorrect { color: var(--error-color); background: rgba(255,0,0,0.1); text-decoration: underline; }
+        .char.current { background-color: rgba(255,255,255,0.1); border-bottom: 3px solid var(--accent-color); }
+
+        /* Keyboard */
+        .keyboard-wrapper { margin-top: 20px; }
+        .keyboard {
+            display: flex; flex-direction: column; gap: 6px; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 15px;
+            transform: scale(0.95); transition: transform 0.3s; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.05);
+        }
+        .row { display: flex; justify-content: center; gap: 6px; }
+        .key {
+            height: 45px; min-width: 40px; flex: 1; background: var(--key-bg); color: var(--key-text);
+            border-radius: 6px; display: flex; justify-content: center; align-items: center;
+            font-weight: 600; box-shadow: 0 4px 0 rgba(0,0,0,0.2); transition: all 0.1s ease;
+            position: relative; text-transform: uppercase; font-size: 0.9rem;
+        }
+
+        .key.active { background: var(--key-active); color: var(--key-active-text); transform: translateY(4px); box-shadow: 0 0 15px var(--key-active); z-index: 2; }
+        .key.next-key-glow {
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-color), inset 0 0 10px rgba(122, 162, 247, 0.2);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(122, 162, 247, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(122, 162, 247, 0); } 100% { box-shadow: 0 0 0 0 rgba(122, 162, 247, 0); } }
+        .key.wide { flex: 1.5; } .key.space { flex: 5; }
+        .home-indicator { position: absolute; bottom: 5px; right: 5px; width: 4px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 50%; }
+
+        .particle { position: absolute; pointer-events: none; background: var(--particle-color); border-radius: 50%; animation: rise 1s ease-out forwards; z-index: 999; }
+        @keyframes rise { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-50px) scale(0); opacity: 0; } }
+        .hidden { display: none !important; }
+        .name-area { margin: 20px 0; text-align: center; }
+        .name-input { padding: 10px; border-radius: 5px; border: 1px solid var(--accent-color); background: rgba(0,0,0,0.3); color: white; font-size: 1rem; width: 200px; text-align: center; }
+
+        /* 3-Dot Menu */
+        .menu-dots {
+            width: 40px; height: 40px; border-radius: 50%; 
+            background: rgba(255,255,255,0.1); border: none; cursor: pointer;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            gap: 4px; transition: all 0.3s; position: relative;
+        }
+        .menu-dots:hover { background: rgba(255,255,255,0.2); }
+        .menu-dots span {
+            width: 5px; height: 5px; background: var(--text-color); border-radius: 50%;
+            transition: all 0.3s;
+        }
+        .menu-dots.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+        .menu-dots.active span:nth-child(2) { opacity: 0; }
+        .menu-dots.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+        /* Dropdown Menu Panel */
+        .menu-panel {
+            position: absolute; top: 55px; right: 15px;
+            background: var(--container-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px; padding: 20px; min-width: 280px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            opacity: 0; visibility: hidden; transform: translateY(-10px) scale(0.95);
+            transition: all 0.3s ease; z-index: 1000;
+        }
+        .menu-panel.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        
+        .menu-section { margin-bottom: 18px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .menu-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .menu-section-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 10px; }
+        
+        .menu-option { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; cursor: pointer; transition: 0.2s; }
+        .menu-option:hover { background: rgba(255,255,255,0.1); }
+        .menu-option-icon { font-size: 1.2rem; width: 30px; text-align: center; }
+        .menu-option-text { flex: 1; font-size: 0.95rem; }
+        .menu-option-value { font-size: 0.8rem; color: var(--accent-color); }
+
+        /* Custom Select in Menu */
+        .menu-select {
+            width: 100%; padding: 10px 12px; border-radius: 10px; 
+            background: rgba(0,0,0,0.3); color: var(--text-color);
+            border: 1px solid rgba(255,255,255,0.1); cursor: pointer;
+            font-family: inherit; outline: none; transition: 0.3s;
+        }
+        .menu-select:hover { background: rgba(0,0,0,0.5); border-color: var(--accent-color); }
+
+        /* Dynamic Text Size Slider */
+        .text-size-control { width: 100%; }
+        .text-size-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 10px;
+        }
+        .text-size-value {
+            background: var(--accent-color); color: white;
+            padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+        }
+        .text-size-slider {
+            width: 100%; height: 6px; border-radius: 3px;
+            background: rgba(255,255,255,0.1); outline: none;
+            -webkit-appearance: none; appearance: none; cursor: pointer;
+        }
+        .text-size-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 20px; height: 20px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color), #bb9af7);
+            cursor: pointer; box-shadow: 0 2px 10px rgba(122, 162, 247, 0.5);
+            transition: transform 0.2s;
+        }
+        .text-size-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        .text-size-slider::-moz-range-thumb {
+            width: 20px; height: 20px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color), #bb9af7);
+            cursor: pointer; border: none;
+        }
+        .text-size-labels {
+            display: flex; justify-content: space-between; margin-top: 8px;
+            font-size: 0.7rem; color: #666;
+        }
+
+        /* Background Wallpaper */
+        #custom-bg-video, #custom-bg-image {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -10; display: none;
+        }
+        #custom-bg-video.active, #custom-bg-image.active { display: block; }
+        
+        /* Hide default background when custom is active */
+        body.has-custom-bg .live-bg { opacity: 0; }
+        body.has-custom-bg .bg-orb { opacity: 0; }
+        
+        .upload-btn {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 16px; border-radius: 10px; background: linear-gradient(135deg, var(--accent-color), #bb9af7);
+            color: white; border: none; cursor: pointer; font-size: 0.9rem; font-weight: 600;
+            transition: all 0.3s; width: 100%;
+        }
+        .upload-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(122, 162, 247, 0.4); }
+        
+        .clear-bg-btn {
+            width: 100%; padding: 10px; margin-top: 8px; border-radius: 10px;
+            background: rgba(247, 118, 142, 0.2); color: var(--error-color);
+            border: 1px solid var(--error-color); cursor: pointer; font-size: 0.85rem;
+            transition: 0.3s;
+        }
+        .clear-bg-btn:hover { background: var(--error-color); color: white; }
+
+        /* Notification Toast */
+        .notification-toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: var(--container-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            padding: 16px 28px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4); z-index: 9999;
+            display: flex; align-items: center; gap: 12px;
+            opacity: 0; visibility: hidden; transition: all 0.4s ease;
+        }
+        .notification-toast.show { 
+            opacity: 1; visibility: visible; 
+            transform: translateX(-50%) translateY(0); 
+        }
+        .notification-toast.success { border-color: var(--success-color); }
+        .notification-toast.success .notif-icon { color: var(--success-color); }
+        .notification-toast.error { border-color: var(--error-color); }
+        .notification-toast.error .notif-icon { color: var(--error-color); }
+        .notif-icon { font-size: 1.4rem; }
+        .notif-text { font-size: 0.95rem; font-weight: 500; }
+
+        /* Result View Enhancement */
+        .result-container {
+            text-align: center; padding: 40px;
+            background: var(--container-bg); backdrop-filter: blur(20px);
+            border-radius: 24px; border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: resultPop 0.6s ease-out;
+            max-width: 500px; width: 90%;
+        }
+        @keyframes resultPop {
+            0% { opacity: 0; transform: scale(0.8) translateY(30px); }
+            50% { transform: scale(1.05) translateY(-10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .result-title {
+            font-size: 2rem; font-weight: bold; margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-color), #bb9af7, var(--success-color));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; animation: titleGlow 2s ease-in-out infinite;
+        }
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+        
+        .result-subtitle { color: #888; font-size: 1rem; margin-bottom: 30px; }
+        
+        .result-stats {
+            display: flex; justify-content: center; gap: 40px; margin: 30px 0;
+        }
+        .result-stat-box {
+            text-align: center; padding: 20px 30px;
+            background: rgba(0,0,0,0.2); border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+            animation: statSlide 0.5s ease-out backwards;
+        }
+        .result-stat-box:nth-child(1) { animation-delay: 0.2s; }
+        .result-stat-box:nth-child(2) { animation-delay: 0.4s; }
+        @keyframes statSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-stat-value {
+            font-size: 2.5rem; font-weight: bold;
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .result-stat-label { font-size: 0.9rem; color: #888; margin-top: 5px; }
+        
+        .result-buttons { display: flex; gap: 15px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+        
+        .btn-next {
+            background: linear-gradient(135deg, var(--accent-color), #bb9af7);
+            color: white; border: none; padding: 14px 32px; border-radius: 50px;
+            font-size: 1rem; font-weight: 600; cursor: pointer;
+            transition: all 0.3s; display: flex; align-items: center; gap: 8px;
+            box-shadow: 0 4px 20px rgba(122, 162, 247, 0.4);
+        }
+        .btn-next:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(122, 162, 247, 0.6); }
+        .btn-next:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        
+        .btn-retry {
+            background: transparent; border: 2px solid var(--text-color); color: var(--text-color);
+            padding: 12px 28px; border-radius: 50px; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .btn-retry:hover { background: var(--text-color); color: var(--bg-color); }
+        
+        .btn-home {
+            background: transparent; border: 2px solid var(--error-color); color: var(--error-color);
+            padding: 12px 28px; border-radius: 50px; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .btn-home:hover { background: var(--error-color); color: white; }
+
+        /* Confetti Animation */
+        .confetti-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; overflow: hidden;
+        }
+        .confetti {
+            position: absolute; width: 10px; height: 10px;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .trophy-icon {
+            font-size: 4rem; animation: trophyBounce 1s ease-in-out infinite;
+        }
+        @keyframes trophyBounce {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notification">
+        <span class="notif-icon">✓</span>
+        <span class="notif-text" id="notif-text">Notification message</span>
+    </div>
+
+    <!-- Custom Background Video/Image -->
+    <video id="custom-bg-video" autoplay loop muted playsinline></video>
+    <img id="custom-bg-image" alt="Custom Background">
+
+    <div class="live-bg"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <header>
+        <div class="logo" onclick="showMainMenu()">⌨️ TypeMaster Pro</div>
+        <div class="header-controls">
+            <!-- 3-Dot Menu Button -->
+            <button class="menu-dots" id="menu-dots-btn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <!-- Dropdown Menu Panel -->
+            <div class="menu-panel" id="menu-panel">
+                <!-- Text Size Section -->
+                <div class="menu-section">
+                    <div class="text-size-control">
+                        <div class="text-size-header">
+                            <div class="menu-section-title" style="margin-bottom:0;">Text Size</div>
+                            <span class="text-size-value" id="text-size-value">1.5rem</span>
+                        </div>
+                        <input type="range" class="text-size-slider" id="font-size-slider" 
+                               min="0.8" max="3" step="0.1" value="1.5" 
+                               oninput="changeFontSize(this.value)">
+                        <div class="text-size-labels">
+                            <span>0.8rem</span>
+                            <span>3rem</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Theme Section -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Theme</div>
+                    <select class="menu-select" id="theme-selector" onchange="changeTheme(this.value)">
+                        <option value="classic">Classic Dark</option>
+                        <option value="neon">Cyberpunk Neon</option>
+                        <option value="ocean">Ocean Blue</option>
+                        <option value="liquid-glass">Liquid Glass</option>
+                        <option value="matrix">Matrix Green</option>
+                        <option value="royal">Royal Gold</option>
+                    </select>
+                </div>
+                
+                <!-- WPM Speed Section -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Timer Speed (WPM)</div>
+                    <select class="menu-select" id="wpm-selector" onchange="changeWPM(this.value)">
+                        <option value="30">30 WPM - Beginner</option>
+                        <option value="40" selected>40 WPM - Normal</option>
+                        <option value="50">50 WPM - Fast</option>
+                        <option value="60">60 WPM - Expert</option>
+                    </select>
+                    <p style="font-size:0.75rem; color:#888; margin-top:8px; text-align:center;">Timer auto-adjusts based on passage length</p>
+                </div>
+                
+                <!-- Background Wallpaper Section -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Background Wallpaper</div>
+                    <input type="file" id="bg-file-input" accept="image/*,video/*" style="display:none;" onchange="handleBgUpload(event)">
+                    <button class="upload-btn" onclick="document.getElementById('bg-file-input').click()">
+                        📁 Upload Image / Video
+                    </button>
+                    <button class="clear-bg-btn" onclick="clearCustomBackground()">
+                        ✖ Clear Custom Background
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="app-container">
+
+        <!-- VIEW 1: MAIN MENU -->
+        <div id="view-menu" class="view active">
+            <h1 class="main-title">Master Your Typing Speed</h1>
+            <p class="main-subtitle">Select a course to begin your journey</p>
+            
+            <div class="name-area">
+                <input type="text" id="player-name" class="name-input" placeholder="Enter Your Name for Certificate">
+            </div>
+
+            <div class="menu-grid">
+                <div class="card" onclick="openCategory('intro')">
+                    <h3>1. Introduction</h3>
+                    <p>Basics & Special Keys</p>
+                </div>
+                <div class="card" onclick="openCategory('beginner')">
+                    <h3>2. Beginner</h3>
+                    <p>Simple Words & Sentences</p>
+                </div>
+                <div class="card" onclick="openCategory('experience')">
+                    <h3>3. Experience</h3>
+                    <p>Fluent Sentences</p>
+                </div>
+                <div class="card" onclick="openCategory('advanced')">
+                    <h3>4. Advanced</h3>
+                    <p>Complex Paragraphs</p>
+                </div>
+                <div class="card" onclick="startFinalTest()" style="border-color: var(--success-color); background: rgba(158, 206, 106, 0.1);">
+                    <h3>5. Final Test</h3>
+                    <p>Get Certified 🏆</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: INTRO SUB-CATEGORIES -->
+        <div id="view-intro-sub" class="view">
+            <button class="btn-back" onclick="showMainMenu()">⬅ Back Home</button>
+            <h2>Introduction Modules</h2>
+            <div class="menu-grid">
+                <div class="card" onclick="openSubCategory('basic')">
+                    <h3>Basic</h3>
+                    <p>F, J, D, K, S, L... (9 Levels)</p>
+                </div>
+                <div class="card" onclick="openSubCategory('shift')">
+                    <h3>Shift Keys</h3>
+                    <p>Special Characters & Accents (9 Levels)</p>
+                </div>
+                <div class="card" onclick="openSubCategory('digital')">
+                    <h3>Digital Keys</h3>
+                    <p>Symbols & Numbers (3 Levels)</p>
+                </div>
+                <div class="card" onclick="openSubCategory('numpad')">
+                    <h3>Numeric Pad</h3>
+                    <p>Numbers & Math (2 Levels)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2.5: BEGINNER SUB-CATEGORIES -->
+        <div id="view-beginner-sub" class="view">
+            <button class="btn-back" onclick="showMainMenu()">⬅ Back Home</button>
+            <h2>Beginner Modules</h2>
+            <div class="menu-grid">
+                <div class="card" onclick="openBeginnerSubCategory('basic')">
+                    <h3>Basic</h3>
+                    <p>F, J, D, K, S, L... (9 Levels)</p>
+                </div>
+                <div class="card" onclick="openBeginnerSubCategory('shift')">
+                    <h3>Shift Keys</h3>
+                    <p>Special Characters & Accents (9 Levels)</p>
+                </div>
+                <div class="card" onclick="openBeginnerSubCategory('digital')">
+                    <h3>Digital Keys</h3>
+                    <p>Symbols & Numbers (3 Levels)</p>
+                </div>
+                <div class="card" onclick="openBeginnerSubCategory('numpad')">
+                    <h3>Numeric Pad</h3>
+                    <p>Numbers & Math (2 Levels)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: LESSONS LIST -->
+        <div id="view-category" class="view">
+            <button class="btn-back" id="intro-back-btn" onclick="backToSubCategory()">⬅ Back to Modules</button>
+            <button class="btn-back" id="beginner-back-btn" onclick="backToBeginnerSub()" style="display:none;">⬅ Back to Modules</button>
+            <button class="btn-back" id="normal-back-btn" onclick="showMainMenu()" style="display:none;">⬅ Back Home</button>
+            <h2 id="category-title">Select Level</h2>
+            <div class="lessons-grid" id="lessons-grid"></div>
+        </div>
+
+        <!-- VIEW 4: GAME AREA -->
+        <div id="view-game" class="view">
+            <div class="game-header">
+                <button class="btn-back" onclick="backToCategory()">⬅ Back to Lessons</button>
+                <div class="game-stats">
+                    <div class="stat-box" id="timer-box">Time: <span id="timer">--</span></div>
+                    <div class="stat-box">WPM: <span id="wpm">0</span></div>
+                    <div class="stat-box">Acc: <span id="acc">100%</span></div>
+                </div>
+                <button id="game-restart-btn" class="btn-restart hidden" style="background:var(--accent-color); border:none; color:white; padding:5px 15px; border-radius:5px; cursor:pointer;" onclick="restartLesson()">🔄 Restart</button>
+            </div>
+            
+            <!-- Start Prompt -->
+            <div id="start-prompt" style="text-align:center; padding:15px; margin-bottom:10px; background:rgba(122,162,247,0.2); border-radius:10px; border:1px solid var(--accent-color);">
+                <span style="color:var(--accent-color); font-size:1.1rem;">⌨️ Press any key to start typing...</span>
+            </div>
+
+            <div class="text-display-container" id="text-container"></div>
+
+            <div class="keyboard-wrapper">
+                <div class="keyboard" id="keyboard">
+                    <div class="row">
+                        <div class="key" data-key="1">1</div><div class="key" data-key="2">2</div><div class="key" data-key="3">3</div><div class="key" data-key="4">4</div><div class="key" data-key="5">5</div><div class="key" data-key="6">6</div><div class="key" data-key="7">7</div><div class="key" data-key="8">8</div><div class="key" data-key="9">9</div><div class="key" data-key="0">0</div>
+                    </div>
+                    <div class="row">
+                        <div class="key" data-key="q">Q</div><div class="key" data-key="w">W</div><div class="key" data-key="e">E</div><div class="key" data-key="r">R</div><div class="key" data-key="t">T</div><div class="key" data-key="y">Y</div><div class="key" data-key="u">U</div><div class="key" data-key="i">I</div><div class="key" data-key="o">O</div><div class="key" data-key="p">P</div>
+                    </div>
+                    <div class="row">
+                        <div class="key" data-key="a">A</div><div class="key" data-key="s">S</div><div class="key" data-key="d">D</div><div class="key" data-key="f">F<div class="home-indicator"></div></div><div class="key" data-key="g">G</div><div class="key" data-key="h">H</div><div class="key" data-key="j">J<div class="home-indicator"></div></div><div class="key" data-key="k">K</div><div class="key" data-key="l">L</div>
+                    </div>
+                    <div class="row">
+                        <div class="key wide" data-key="Shift">Shift</div><div class="key" data-key="z">Z</div><div class="key" data-key="x">X</div><div class="key" data-key="c">C</div><div class="key" data-key="v">V</div><div class="key" data-key="b">B</div><div class="key" data-key="n">N</div><div class="key" data-key="m">M</div><div class="key wide" data-key="Backspace">⌫</div>
+                    </div>
+                    <div class="row">
+                        <div class="key" data-key=",">,</div><div class="key space" data-key=" ">Space</div><div class="key" data-key=".">.</div><div class="key" data-key="/">/</div><div class="key" data-key=";">;</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 5: RESULT / CERTIFICATE -->
+        <div id="view-result" class="view">
+            <!-- Confetti Container -->
+            <div class="confetti-container" id="confetti-container"></div>
+            
+            <div class="result-container">
+                <div class="trophy-icon">🏆</div>
+                <h2 class="result-title">Congratulations!</h2>
+                <p class="result-subtitle" id="result-message">You've completed the lesson!</p>
+                
+                <div class="result-stats">
+                    <div class="result-stat-box">
+                        <div class="result-stat-value" id="res-wpm">0</div>
+                        <div class="result-stat-label">Words Per Minute</div>
+                    </div>
+                    <div class="result-stat-box">
+                        <div class="result-stat-value" id="res-acc">0%</div>
+                        <div class="result-stat-label">Accuracy</div>
+                    </div>
+                </div>
+                
+                <!-- Certificate Area (for Final Test) -->
+                <div id="cert-area" class="hidden" style="margin: 20px 0;">
+                    <p style="color:var(--success-color); margin-bottom:15px; font-weight:600;">🎉 Final Test Passed! You are now certified!</p>
+                    <button class="btn-next" onclick="downloadCert()">
+                        📜 Download Certificate
+                    </button>
+                </div>
+                
+                <div class="result-buttons">
+                    <button class="btn-retry" onclick="restartLesson()">🔄 Try Again</button>
+                    <button class="btn-next" id="next-lesson-btn" onclick="goToNextLesson()">
+                        Next Lesson ➜
+                    </button>
+                    <button class="btn-home" onclick="showMainMenu()">🏠 Home</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <canvas id="certCanvas" width="1000" height="700" style="display:none;"></canvas>
+
+    <script>
+        // --- DATA CONFIGURATION ---
+        
+        // Introduction Sub-Categories Metadata
+        const introConfig = {
+            basic: { title: "Basic Keys", count: 9 },
+            shift: { title: "Shift & Accents", count: 9 },
+            digital: { title: "Digital Keys", count: 3 },
+            numpad: { title: "Numeric Pad", count: 2 }
+        };
+
+        // Beginner Sub-Categories Metadata
+        const beginnerConfig = {
+            basic: { title: "Basic Keys", count: 9 },
+            shift: { title: "Shift & Accents", count: 9 },
+            digital: { title: "Digital Keys", count: 3 },
+            numpad: { title: "Numeric Pad", count: 2 }
+        };
+
+        // Standard Data
+        const beginnerWords = ["the and for", "are but not", "you all any", "can had her", "was one our", "out day get", "has him his", "how man new", "now old see", "two way who", "boy did its", "let put say", "she too use", "mom dad car", "cat dog run", "sit eat joy", "sun fun run", "big red pig", "fox box lid", "pen ten men"];
+        const experienceSentences = [
+            "hello world", "this is a test", "practice makes perfect", "keep going every day", "never give up now", "typing is fun skill", "web development is cool", "javascript is powerful", "html css and js", "quick brown fox jumps", "over the lazy dog", "the sky is blue today", "coding is very logical", "computers are everywhere", "learning takes patience", "success needs hard work", "focus on the screen", "use all your fingers", "relax your shoulders", "type fast and accurate"
+        ];
+        const advancedText = [
+            "Typing is an essential skill in the modern world, and improving it requires patience, discipline, and daily practice. On 15 March 2026, I decided to begin a serious typing routine to increase my speed from 40 words per minute to 70 words per minute within 3 months. Every day, I practice for 45 minutes in the morning and 30 minutes in the evening. During practice, I focus on accuracy, posture, and rhythm. Accuracy is important because even 2 or 3 small mistakes in a paragraph can reduce overall performance. I also make sure that I use the Enter key properly to start a new paragraph when needed. For example, when writing structured information like Name: Rahul Sharma, Age: 17, Class: 12A, Roll Number: 1025, Marks: 468 out of 500, I carefully type both letters and numbers without rushing. Sometimes I create short lists such as 1. Reading practice 2. Speed drills 3. Accuracy tests 4. Timed exercises. Consistency is more powerful than motivation; therefore, I try to practice every single day without skipping. Good typing is not only about speed but also about clarity, confidence, and control. If I continue this habit for 90 days, I am confident that I will see measurable improvement in both speed and accuracy.",
+            "Professional keyboard training involves understanding the home row position where fingers naturally rest on keys A, S, D, F for the left hand and J, K, L, semicolon for the right hand. My instructor, Mr. Vikram Patel from Mumbai Keyboard Academy, taught me that proper finger placement is the foundation of efficient typing. He emphasized 5 key principles: 1. Keep wrists elevated slightly above the keyboard 2. Use all ten fingers instead of hunting and pecking 3. Maintain a steady rhythm rather than typing in bursts 4. Look at the screen, not the keyboard 5. Take regular breaks every 25 minutes. The academy has trained over 5000 students since its establishment in 2015, with an average speed improvement of 35 words per minute after completing the 8-week course. Students are required to type practice paragraphs like Employee ID: EMP2024001, Department: Human Resources, Salary: Rs. 45000 per month, Joining Date: 01-04-2024. Remember that touch typing is a muscle memory skill, meaning your fingers learn the positions through repetition and your brain creates neural pathways that make typing automatic over time.",
+            "The development of keyboard skills dates back to the invention of the typewriter in 1868 by Christopher Latham Sholes, who designed the QWERTY layout to prevent mechanical jams. Today, on 22 January 2025, modern keyboards have evolved significantly, but the fundamental layout remains unchanged. Statistics show that the average office worker types approximately 40 words per minute, while professional typists can achieve speeds of 65 to 75 words per minute. Court stenographers and transcription specialists often exceed 100 words per minute. My personal goal is to reach 80 words per minute by December 2025, which requires daily dedication. I track my progress using a spreadsheet with columns: Date, Speed WPM, Accuracy Percentage, Duration Minutes, and Notes. For instance, my entry for today reads: 22-01-2025, 52 WPM, 94%, 30 minutes, Focused on punctuation practice. Additionally, I practice with real-world documents such as invoices like Invoice No: INV-2025-0034, Customer: ABC Corporation Ltd., Amount: Rs. 1,25,000, Tax: Rs. 22500, Total: Rs. 1,47,500. These practical exercises prepare me for professional typing challenges.",
+            "Advanced typing proficiency opens doors to numerous career opportunities in data entry, medical transcription, legal documentation, content writing, and administrative roles. According to a 2024 survey by the National Employment Bureau, candidates with typing speeds above 60 words per minute have a 45% higher chance of securing administrative positions. The survey analyzed 10,000 job postings across 15 cities and found that 78% of office-based jobs require significant keyboard usage. My cousin Priya Singh, who works as a medical transcriptionist at Apollo Hospital in Delhi, types at 85 words per minute and earns Rs. 55000 monthly. She recommends practicing with medical terminology like Diagnosis: Acute Bronchitis, Treatment: Azithromycin 500mg once daily for 5 days, Follow-up: 15 February 2025. Her daily routine includes 1. Morning warm-up exercises for fingers 2. One hour of transcription practice 3. Reviewing difficult medical terms 4. Speed tests with audio recordings 5. Accuracy improvement drills. She suggests that aspiring typists should invest in ergonomic keyboards priced between Rs. 3000 to Rs. 8000 to prevent repetitive strain injuries that affect nearly 30% of professional typists.",
+            "Digital literacy has become mandatory in the 21st century, and typing forms a crucial component of this skill set. The Government of India launched the Digital India initiative in 2015, aiming to train 100 million citizens in basic computer skills including keyboard proficiency. As of January 2025, over 65 million people have completed the certification program. The curriculum covers modules such as Module 1: Introduction to Computers, Module 2: Keyboard Familiarity, Module 3: Touch Typing Basics, Module 4: Speed Building Techniques, Module 5: Accuracy Enhancement, and Module 6: Professional Applications. Each module requires a minimum of 10 hours of practice, and participants must pass assessments with at least 70% accuracy. Sample assessment questions include typing the following information within 2 minutes: Student Name: Arun Kumar, Father Name: Suresh Kumar, Mother Name: Lakshmi Devi, Date of Birth: 15-08-2005, Address: 42, Park Street, Chennai - 600001, Phone: 9876543210. Successful candidates receive certificates valid for government job applications and can update their employment profiles on portals like NCS.gov.in with verified digital skills credentials.",
+            "Speed typing competitions have gained popularity worldwide, with the International Typing Championship held annually since 2001. The current world record stands at 212 words per minute, achieved by Barbara Blackburn in 2005 using a Dvorak keyboard layout. In India, the National Speed Typing Contest organized by TypingTest.in attracts over 50000 participants each year. The 2024 champion, Meera Joshi from Pune, achieved a speed of 142 words per minute with 99.2% accuracy. She practices 3 hours daily and recommends a structured approach: Week 1-2: Focus on accuracy at comfortable speed, Week 3-4: Gradually increase speed by 5 WPM, Week 5-6: Practice with complex texts including numbers and symbols, Week 7-8: Timed mock tests simulating competition conditions. Contest participants must type paragraphs containing various challenges like Product Code: PRD-789456, Serial Number: SN: 2025-AB-1234567, Warranty: 2 Years from date of purchase, Price: $299.99 plus applicable taxes. The championship offers prizes totaling Rs. 500000 distributed among top 10 performers. Registration for the 2025 edition opens on 1 March 2025 at www.typingchampionship.in with an entry fee of Rs. 250.",
+            "Ergonomic considerations play a vital role in maintaining long-term typing health and preventing conditions like carpal tunnel syndrome, tendonitis, and repetitive strain injury. According to orthopedic specialist Dr. Anita Desai from AIIMS New Delhi, approximately 25% of IT professionals experience wrist or hand pain related to improper typing posture. She recommends the following guidelines: 1. Position the keyboard at elbow height 2. Keep forearms parallel to the floor 3. Maintain a 90-degree angle at elbows 4. Place feet flat on the ground 5. Use a wrist rest for support during breaks 6. Follow the 20-20-20 rule: every 20 minutes, look at something 20 feet away for 20 seconds. Investment in ergonomic equipment can range from Rs. 5000 for a basic setup to Rs. 50000 for premium chairs and keyboards. Companies like Infosys, TCS, and Wipro provide ergonomic assessments for employees and subsidize equipment purchases up to Rs. 15000 annually. Sample documentation for ergonomic requests includes: Employee Name: Rajesh Verma, Employee ID: TCS2024001, Department: Software Development, Request: Ergonomic Keyboard, Medical Recommendation: Dr. Anita Desai, AIIMS Hospital, Cost: Rs. 7500. Proper ergonomics can reduce sick leave by 30% and increase productivity by 15% according to workplace studies.",
+            "Programming and coding require exceptional typing skills, as developers spend countless hours writing, debugging, and modifying code. A survey of 5000 software developers revealed that the average programmer types approximately 6000 lines of code per month, translating to roughly 200 lines daily. Senior developer Arjun Sharma from Google Bangalore, with 12 years of experience, types at 95 words per minute and attributes his productivity to early touch typing training. He suggests that aspiring programmers practice with code snippets such as function calculateTotal(price, quantity) { let subtotal = price * quantity; let tax = subtotal * 0.18; let total = subtotal + tax; return total.toFixed(2); }. Programming involves multiple bracket types, semicolons, and special characters, making typing accuracy crucial. A single misplaced character can cause compilation errors that take hours to debug. Popular online platforms like HackerRank, LeetCode, and CodeWars offer timed coding challenges that implicitly test typing speed. My personal practice routine includes 1. Daily typing tests on MonkeyType 2. Code snippets practice for 30 minutes 3. Variable naming exercises 4. Comment writing practice 5. Debugging existing code. Target goals include reaching 75 WPM with 98% accuracy for alphanumeric text and 60 WPM for mixed code including symbols.",
+            "Multilingual typing presents unique challenges for users who work with multiple languages and keyboard layouts. India, with 22 officially recognized languages, requires professionals to often switch between English, Hindi, Tamil, Bengali, and other regional scripts. The InScript keyboard layout, developed by the Indian government in 1986, provides a standardized approach for Indian language typing. Training centers across the country offer courses in Hindi typing using layouts like Remington and InScript. My friend Suresh Kumar, a government clerk in Lucknow, types 50 words per minute in English and 35 words per minute in Hindi using the Remington layout. He practices daily with documents like: प्रमाण पत्र, नाम: रामेश कुमार, पिता का नाम: हरी लाल, जन्म तिथि: 15 अगस्त 1990, पता: 42, महात्मा गांधी मार्ग, लखनऊ - 226001. Government job examinations often include typing tests for positions in railways, postal services, and administrative departments. The minimum requirement for most positions is 30 words per minute in English and 25 words per minute in Hindi. Preparation materials are available at typingtraining.gov.in with practice tests in 12 Indian languages.",
+            "Academic typing skills become essential when students reach higher education levels requiring research papers, thesis documents, and dissertation submissions. University guidelines typically specify formatting requirements: Times New Roman or Arial font, size 12, double spacing, 1-inch margins on all sides, and page numbers starting from the first chapter. My senior, Ananya Rao, completed her PhD thesis of 350 pages at IIT Madras, typing approximately 105000 words over 18 months. She used reference management software like Zotero and Mendeley to organize over 200 citations formatted in APA style. Sample bibliography entry: Sharma, R., & Patel, V. (2023). The impact of artificial intelligence on modern education. Journal of Educational Technology, 45(3), 234-256. https://doi.org/10.1234/jet.2023.0045. Academic typing requires attention to detail with elements like: Table of Contents, List of Figures, List of Tables, Abstract not exceeding 300 words, Keywords: 5-6 relevant terms, Chapter headings with consistent numbering like 1.1, 1.2, 2.1, 2.2. Universities conduct workshops on thesis formatting and provide templates at their academic portals. Students should practice with academic content to build speed while maintaining the precision required for scholarly work.",
+            "Legal documentation demands exceptional typing accuracy as errors in legal texts can have serious consequences including contract disputes, court rejections, and financial losses. Law firms train their administrative staff rigorously, requiring typing speeds of at least 60 words per minute with 99% accuracy. Senior legal secretary Mrs. Kamala Nair from Mumbai High Court has 25 years of experience typing court documents, affidavits, and contracts. She handles documents like: IN THE HIGH COURT OF BOMBAY, Civil Jurisdiction, Petition No. 1234 of 2025, Petitioner: ABC Limited, Respondent: XYZ Corporation, Matter: Breach of Contract, Damages Claimed: Rs. 50,00,000 with interest at 18% per annum. Legal typing involves specific formatting: 1. All caps for party names 2. Specific margin requirements 3. Line numbering on left margin 4. Paragraph numbering 5. Signature blocks with designated spacing 6. Court seals and stamps in specific positions. The Bar Council of India offers certification courses in legal documentation with modules covering contract drafting, court filing procedures, and legal correspondence. Training includes practice with precedents, case citations like (2023) 5 SCC 123, and statutory references like Section 420, Indian Penal Code, 1860. Accuracy in legal typing is non-negotiable.",
+            "Medical transcription represents a specialized typing field where professionals convert voice-recorded medical reports into written documents. Certified Medical Transcriptionist Mrs. Sunita Reddy from Hyderabad earns Rs. 45000 monthly working from home for 5 hours daily. Her work involves typing reports like: PATIENT NAME: Rajesh Kumar, MRN: MRH-2025-001234, DOB: 15-05-1980, CONSULTANT: Dr. Venkatesh, MD (Cardiology), DATE: 22-01-2025, CHIEF COMPLAINT: Chest pain and breathlessness for 2 weeks, PAST HISTORY: Hypertension since 2015, Diabetes Mellitus Type 2 since 2018, INVESTIGATIONS: ECG shows ST depression in leads V1-V4, 2D Echo reveals EF 45%, DIAGNOSIS: Coronary Artery Disease, PLAN: Coronary Angiography advised, medications started including Aspirin 75mg OD, Atorvastatin 40mg HS, Metoprolol 25mg BD. Medical transcriptionists must understand anatomy, physiology, pharmacology, and medical terminology. Training programs are offered by institutions like Meditech, Spheris, and Acusis with durations ranging from 6 months to 1 year. Certification from the Association for Healthcare Documentation Integrity adds professional credibility. The field requires typing speeds of 70+ WPM with familiarity in pharmaceutical spellings, laboratory values, and medical abbreviations like BID (twice daily), TID (three times daily), PRN (as needed), and STAT (immediately).",
+            "Financial documentation requires precision typing for bank statements, investment reports, tax filings, and accounting records. Chartered Accountant Mr. Deepak Sharma from Jaipur processes over 200 client files annually, each containing detailed financial data. Sample income statement entries include: Company Name: Sharma Enterprises Pvt. Ltd., GSTIN: 08AAACB1234A1Z5, Financial Year: 2024-25, Revenue: Rs. 2,45,00,000, Cost of Goods Sold: Rs. 1,75,00,000, Gross Profit: Rs. 70,00,000, Operating Expenses: Rs. 35,00,000, Net Profit Before Tax: Rs. 35,00,000, Tax @ 25%: Rs. 8,75,000, Net Profit After Tax: Rs. 26,25,000. Financial typing demands accuracy with decimal places, currency symbols, percentage calculations, and consistent formatting. Common documents include Balance Sheets, Profit and Loss Statements, Cash Flow Statements, and Tax Audit Reports under Section 44AB of the Income Tax Act. The Institute of Chartered Accountants of India provides templates and guidelines at icai.org. Professionals use software like Tally, QuickBooks, and SAP for accounting, but manual data entry remains necessary for verification and corrections. Training includes practice with PAN numbers like ABCTY1234D, CIN numbers like U12345RJ2020PTC067890, and IFSC codes like SBIN0001234 for banking transactions.",
+            "Content creation and copywriting represent growing career paths for skilled typists who can produce quality written material rapidly. Digital marketing agency CopyCraft Solutions in Bangalore employs 25 content writers who collectively produce over 500000 words monthly for clients across industries. Senior Content Manager Ms. Priya Menon, earning Rs. 85000 monthly, types at 80 WPM while maintaining creative quality. Her portfolio includes blog posts, website copy, social media content, email newsletters, and product descriptions. Sample product description: Product: Premium Leather Wallet, SKU: WL-2025-BRN-001, Material: Genuine Italian Leather, Dimensions: 11cm x 9cm x 2cm, Compartments: 8 card slots, 2 bill sections, 1 coin pocket with zipper, Colors: Brown, Black, Tan, Price: Rs. 1999, Discount: 25% off, Final Price: Rs. 1499, Warranty: 1 year against manufacturing defects. Content writers must balance speed with creativity, SEO optimization, and brand voice consistency. Tools like Grammarly, Hemingway Editor, and Yoast SEO help maintain quality. Freelance platforms like Upwork and Fiverr connect typists with clients offering Rs. 0.50 to Rs. 5 per word depending on content type and writer expertise. Daily practice includes writing exercises, headline crafting, and adapting tone for different audiences.",
+            "Administrative professionals serve as the backbone of organizational efficiency, with typing skills being fundamental to their daily responsibilities. Office Manager Mrs. Sunita Agarwal from Tata Steel Jamshedpur manages correspondence, meeting minutes, reports, and documentation for a department of 150 employees. Her typical documents include: MEETING MINUTES: Date: 22 January 2025, Time: 10:00 AM to 12:30 PM, Venue: Conference Room A, Attendees: 1. R. Sharma (Chairperson) 2. P. Kumar (Secretary) 3. S. Reddy (Finance) 4. A. Singh (Operations) 5. M. Patel (HR), Agenda Items: A. Quarterly review, B. Budget allocation, C. Employee training, D. Safety protocols, Action Points: A1. Submit report by 30 January, A2. Prepare presentation for board meeting, B1. Circulate budget proposal, C1. Schedule training sessions, D1. Update safety manual. Administrative typing requires proficiency in multiple document types: memos, circulars, notices, agenda, minutes, reports, and official correspondence. The Indian Institute of Office Management offers certification programs covering business communication, document formatting, and office procedures. Proficiency in Microsoft Office applications including Word, Excel, PowerPoint, and Outlook is essential, with advanced Excel skills including formulas like VLOOKUP, SUMIF, and PIVOT TABLES.",
+            "Journalism and media production demand rapid typing abilities for breaking news coverage, interview transcription, and deadline-driven content creation. Senior Journalist Mr. Rajan Pillai from The Hindu newspaper types his articles at 90 WPM, enabling him to meet tight deadlines for both print and digital platforms. His typical workflow includes: Interview notes: SOURCE: Finance Ministry Official, DATE: 22 Jan 2025, TIME: 14:30, LOCATION: North Block, New Delhi, QUOTE: The budget allocation for infrastructure development has increased by 35% compared to last fiscal year, with special emphasis on rural connectivity projects. Journalists must accurately capture names, designations, dates, statistics, and direct quotes. A typical news article format: HEADLINE: Centre Announces Major Infrastructure Push, BYLINE: Rajan Pillai, NEW DELHI, LEAD: The Finance Ministry on Wednesday announced a comprehensive infrastructure development package worth Rs. 15 lakh crore, targeting rural roads, bridges, and digital connectivity. BODY: Sources indicate that the allocation represents a 35% increase over the previous fiscal year. The announcement comes ahead of the Union Budget scheduled for 1 February 2025. Press Trust of India, NDTV, and other major outlets require correspondents to file stories within minutes of events. Training programs at journalism schools include typing speed tests as part of practical skills assessment.",
+            "E-learning and online education platforms have created new demands for typing proficiency as students and professionals engage in digital learning environments. The COVID-19 pandemic accelerated the shift to online education, with platforms like BYJU'S, Unacademy, and Vedantu serving millions of learners. Online instructor Ms. Kavitha Rao, who teaches Python programming on Udemy, has created 150 video lessons with accompanying typed materials including: COURSE: Python for Beginners, MODULE 1: Introduction, LESSON 1.1: Setting Up Python Environment, DURATION: 15 minutes, LEARNING OBJECTIVES: 1. Download Python 3.12 2. Install pip package manager 3. Configure VS Code 4. Write first program, CODE EXAMPLE: print('Hello, World!'), EXERCISE: Type the following code without errors, SOLUTION: Your first program should output Hello, World! exactly. E-learning content creators must produce accurate subtitles, transcripts, quizzes, and downloadable materials. Massive Open Online Courses on platforms like Coursera and edX require instructors to provide comprehensive written resources. The National Education Policy 2020 emphasizes digital literacy, with typing skills integrated into school curricula from Class 3 onwards. Practice platforms like TypingClub, Keybr, and Ratatype offer structured lessons with progress tracking, certificates, and competitive features for motivation."
+        ];
+
+        let state = { 
+            currentView: 'menu', parentCategory: null, subCategory: null, lesson: null, 
+            isFinal: false, isPlaying: false, timerStarted: false, 
+            text: "", charIndex: 0, mistakes: 0, 
+            timer: 60, initialTimer: 60, interval: null, startTime: null,
+            selectedWPM: 40
+        };
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+            document.getElementById('view-' + viewId).classList.add('active');
+            state.currentView = viewId;
+        }
+
+        // --- NAVIGATION ---
+
+        function showMainMenu() { 
+            switchView('menu'); 
+            clearInterval(state.interval); 
+        }
+
+        function openCategory(catKey) {
+            if (catKey === 'intro') {
+                // Show Introduction Sub-Categories
+                switchView('intro-sub');
+                state.parentCategory = 'intro';
+            } else if (catKey === 'beginner') {
+                // Show Beginner Sub-Categories
+                switchView('beginner-sub');
+                state.parentCategory = 'beginner';
+            } else {
+                // Show Standard Lessons (20 for experience, 17 for advanced)
+                state.parentCategory = catKey;
+                state.subCategory = null; // Reset sub-category
+                var lessonCount = (catKey === 'advanced') ? 17 : 20;
+                loadLessons(catKey, lessonCount); 
+                switchView('category');
+                document.getElementById('intro-back-btn').style.display = 'none';
+                document.getElementById('beginner-back-btn').style.display = 'none';
+                document.getElementById('normal-back-btn').style.display = 'block';
+            }
+        }
+
+        function openSubCategory(subCatKey) {
+            state.subCategory = subCatKey;
+            const config = introConfig[subCatKey];
+            loadLessons(config.title, config.count);
+            switchView('category');
+            document.getElementById('intro-back-btn').style.display = 'block';
+            document.getElementById('beginner-back-btn').style.display = 'none';
+            document.getElementById('normal-back-btn').style.display = 'none';
+        }
+
+        function openBeginnerSubCategory(subCatKey) {
+            state.subCategory = subCatKey;
+            const config = beginnerConfig[subCatKey];
+            loadLessons(config.title, config.count);
+            switchView('category');
+            document.getElementById('intro-back-btn').style.display = 'none';
+            document.getElementById('beginner-back-btn').style.display = 'block';
+            document.getElementById('normal-back-btn').style.display = 'none';
+        }
+
+        function loadLessons(title, count) {
+            document.getElementById('category-title').innerText = title;
+            const grid = document.getElementById('lessons-grid'); 
+            grid.innerHTML = '';
+            for(let i=1; i<=count; i++) {
+                const btn = document.createElement('div'); 
+                btn.className = 'lesson-btn'; 
+                btn.innerText = `Level ${i}`; 
+                btn.onclick = () => startLesson(i); 
+                grid.appendChild(btn);
+            }
+        }
+
+        function backToSubCategory() {
+            if(state.parentCategory === 'intro') {
+                openCategory('intro');
+            } else {
+                showMainMenu();
+            }
+        }
+
+        function backToBeginnerSub() {
+            if(state.parentCategory === 'beginner') {
+                openCategory('beginner');
+            } else {
+                showMainMenu();
+            }
+        }
+
+        function backToCategory() { 
+            if(state.parentCategory === 'intro') {
+                openCategory('intro');
+            } else if(state.parentCategory === 'beginner') {
+                openCategory('beginner');
+            } else {
+                switchView('category');
+            }
+            clearInterval(state.interval); 
+        }
+
+        // --- GAME LOGIC ---
+
+        function calculateTimer(textLength, wpm) {
+            // Formula: Time = (characters / 5) / WPM * 60 seconds
+            // Adding 20% extra time for comfort
+            const words = textLength / 5;
+            const timeInSeconds = Math.ceil((words / wpm) * 60 * 1.2);
+            // Minimum 30 seconds, maximum 300 seconds (5 minutes)
+            return Math.min(Math.max(timeInSeconds, 30), 300);
+        }
+
+        function startLesson(num) {
+            state.lesson = num; 
+            state.isFinal = false; 
+            document.getElementById('game-restart-btn').classList.remove('hidden');
+            
+            // Get Text based on parent and sub category
+            const text = getLessonContent(state.parentCategory, state.subCategory, num);
+            
+            initGame(text); 
+            switchView('game');
+        }
+
+        function startFinalTest() {
+            const name = document.getElementById('player-name').value;
+            if(!name.trim()) { alert("Please enter your name for the certificate!"); return; }
+            state.isFinal = true; 
+            document.getElementById('game-restart-btn').classList.add('hidden');
+            const finalText = "Congratulations on reaching the final level. This is a comprehensive test of your typing skills. Maintain accuracy while typing at a comfortable speed. Your certificate will be generated based on your performance. Good luck! Success is not final, failure is not fatal: it is the courage to continue that counts. The quick brown fox jumps over the lazy dog. ";
+            initGame(finalText); 
+            switchView('game');
+        }
+
+        function restartLesson() { 
+            if(state.isPlaying && state.timerStarted) return; 
+            if(state.isFinal) startFinalTest(); 
+            else startLesson(state.lesson); 
+        }
+
+        function initGame(text) {
+            state.text = text; 
+            state.charIndex = 0; 
+            state.mistakes = 0; 
+            state.isPlaying = true;
+            state.timerStarted = false; // Timer won't start until first key press
+            
+            // Calculate timer based on text length and selected WPM
+            const calculatedTime = calculateTimer(text.length, state.selectedWPM);
+            state.timer = calculatedTime; 
+            state.initialTimer = calculatedTime; 
+            
+            clearInterval(state.interval);
+            
+            // Show start prompt and initial timer
+            document.getElementById('start-prompt').style.display = 'block';
+            document.getElementById('timer').innerText = state.timer + 's'; 
+            document.getElementById('timer-box').style.opacity = '0.5';
+            document.getElementById('wpm').innerText = "0"; 
+            document.getElementById('acc').innerText = "100%";
+            
+            const container = document.getElementById('text-container'); 
+            container.innerHTML = ''; 
+            container.scrollTop = 0; 
+            
+            state.text.split('').forEach(char => { 
+                const span = document.createElement('span'); 
+                span.innerText = char; 
+                span.className = 'char'; 
+                container.appendChild(span); 
+            });
+            
+            if(container.firstChild) container.firstChild.classList.add('current');
+            updateKeyGuide(); 
+            // Don't start timer yet - wait for first key press
+        }
+
+        function getLessonContent(category, subCategory, levelNum) {
+            // 1. Introduction / Sub-Categories
+            if (category === 'intro') {
+                if (subCategory === 'basic') {
+                    const patterns = [
+                        "f j d k", "s l a ;", "g h t y", "v m b n", "r u e i", 
+                        "w o p q", "c , x .", "z / ' \\", "` [ - ]"
+                    ];
+                    return (patterns[levelNum - 1] + " ").repeat(16).trim();
+                }
+                if (subCategory === 'shift') {
+                    const patterns = [
+                        "F J DḍḌ K", "SśŚ LlLAāĀ", "GṅṄ HḥḤ TṭṬ YñÑ", 
+                        "V MṁṀ B NṇṆ", "RrR UūŪ EēĒ IīĪ", "W OōŌ QæÆ P", 
+                        "C <,< XṣṢ", "Z ? \" |", "~ { _ - ˍ } + ~"
+                    ];
+                    return (patterns[levelNum - 1] + " ").repeat(3).trim();
+                }
+                if (subCategory === 'digital') {
+                    const patterns = [
+                        "5% 6^ˆ 7& 8*", "3# 4$₹ 9(˘ 0)", "1! 2@ -_-ˍ =+"
+                    ];
+                    return (patterns[levelNum - 1] + " ").repeat(3).trim();
+                }
+                if (subCategory === 'numpad') {
+                    const patterns = [
+                        "123456789", "/*-+.0"
+                    ];
+                    return (patterns[levelNum - 1] + " ").repeat(3).trim();
+                }
+            }
+            
+            // 2. Beginner / Sub-Categories
+            if (category === 'beginner') {
+                if (subCategory === 'basic') {
+                    // Beginner Basic - 9 Lessons with variations pattern
+                    const lessonPatterns = [
+                        // Lesson 1: ffjj kkdd variations
+                        ["ff jj", "dd kk", "fj fj", "dk dk", "jd jd", "kd kd", 
+                         "fd fd", "jk jk", "ff ddkk", "dd ffjj", "fj dk", 
+                         "dk fj", "jd kf", "kf jd", "fjd kfd", "kdf jdf", 
+                         "ffd jkk", "ddk kff", "fjf dkd", "kdk fjf", "fdk jfk", 
+                         "jkf fdk", "ffjj ddkk", "jjff kkdd", "fff jjj", "ddd kkk", 
+                         "fj dk fjd", "dk fj dkf", "fd jk fdj", "jk df jkd"],
+                        // Lesson 2: ssll aa;; variations
+                        ["ss ll", "aa ;;", "sl sl", "a; a;", "ls ls", ";a ;a", 
+                         "sa sa", "l; l;", "ss aall", "aa ssll", "sl a;", 
+                         "a; sl", "ls ;a", ";a ls", "sla ;sl", "l;s sl;a", 
+                         "ssl l;a", "aas sl;l", "sls a;a", ";a; sls", "s;a l;s", 
+                         "l;a s;a", "ssll aa;;", "llss ;;aa", "sss lll", "aaa ;;;", 
+                         "sl a; sla", "a; sl a;s", "sa l; sa;", "l; as l;a"],
+                        // Lesson 3: gghh ttyy variations
+                        ["gg hh", "tt yy", "gh gh", "ty ty", "hg hg", "yt yt", 
+                         "gt gt", "hy hy", "gg ttyy", "tt gghh", "gh ty", 
+                         "ty gh", "hg yt", "yt hg", "ght ytg", "ytg ght", 
+                         "ggt hhyy", "ttg ggtt", "ghg tyt", "yty ghg", "gty hty", 
+                         "hty gty", "gghh ttyy", "hhgg yytt", "ggg hhh", "ttt yyy", 
+                         "gh ty ght", "ty gh tyg", "gt hy gty", "hy gt hyg"],
+                        // Lesson 4: vvmm bbnn variations
+                        ["vv mm", "bb nn", "vm vm", "bn bn", "mv mv", "nb nb", 
+                         "vb vb", "mn mn", "vv bbnn", "bb vvmm", "vm bn", 
+                         "bn vm", "mv nb", "nb mv", "vmb nvm", "nvm vmb", 
+                         "vvb mmnn", "bbb vvmv", "vmv bnb", "nbn vmv", "vbn mvb", 
+                         "mvb vbn", "vvmm bbnn", "mmvv nnbb", "vvv mmm", "bbb nnn", 
+                         "vm bn vmb", "bn vm bnv", "vb mn vbn", "mn vb mnv"],
+                        // Lesson 5: rruu eeii variations
+                        ["rr uu", "ee ii", "ru ru", "ei ei", "ur ur", "ie ie", 
+                         "re re", "ui ui", "rr eeii", "ee rruu", "ru ei", 
+                         "ei ru", "ur ie", "ie ur", "rue iur", "iur rue", 
+                         "rre uuii", "eer rreu", "rur eie", "iei rur", "rei uri", 
+                         "uri rei", "rruu eeii", "uurr iiee", "rrr uuu", "eee iii", 
+                         "ru ei rue", "ei ru eir", "re ui rei", "ui re uir"],
+                        // Lesson 6: wwoo qqpp variations
+                        ["ww oo", "qq pp", "wo wo", "qp qp", "ow ow", "pq pq", 
+                         "wq wq", "op op", "ww qqpp", "qq wwoo", "wo qp", 
+                         "qp wo", "ow pq", "pq ow", "woq pqw", "pqw woq", 
+                         "wwq oopp", "qqw wwqp", "wow qpq", "pqp wow", "wqp owq", 
+                         "owq wqp", "wwoo qqpp", "ooww ppqq", "www ooo", "qqq ppp", 
+                         "wo qp woq", "qp wo pqw", "wq op wqp", "op wq opw"],
+                        // Lesson 7: cc,, xx.. variations
+                        ["cc ,,", "xx ..", "c, c,", "x. x.", ",c ,c", ".x .x", 
+                         "cx cx", ",. ,.", "cc xx..", "xx cc,,", "c, x.", 
+                         "x. c,", ",c .x", ".x ,c", "c,x .xc", ".xc c,x", 
+                         "ccx ,...", "xxc ccx.", "c,c x.x", ".x. c,c", "cx. ,cx", 
+                         ",cx cx.", "cc,, xx..", ",,cc ..xx", "ccc ,,,", "xxx ...", 
+                         "c, x. c,x", "x. c, .xc", "cx ,. cx.", ",. cx ,c."],
+                        // Lesson 8: zz// ''\\ variations
+                        ["zz //", "'' \\\\", "z/ z/", "'\\ '\\", "/z /z", "\\' \\'", 
+                         "z' z'", "/\\ /\\", "zz ''\\\\", "'' zz//", "z/ '\\", 
+                         "'\\ z/", "/z \\'", "\\' /z", "z/' /z'", "/z' z/'", 
+                         "zz' //\\\\", "''z zz'/", "z/z '\\'\\", "\\'\\ z/z", "z'\\ /z'", 
+                         "/z' z'\\", "zz// ''\\\\", "//zz \\\\'\\'", "zzz ///", "''' \\\\\\", 
+                         "z/ '\\ z/'", "'\\ z/ \\'z", "z' /\\ z'\\", "/\\ z' /z'"],
+                        // Lesson 9: ``-- ==[[ --]] variations
+                        ["`` --", "== [[", "`- `-", "=[ =[", "-` -`", "[= [=", 
+                         "`= `=", "-[ -[", "`` ==[[", "== ``--", "`- =[", 
+                         "=[ `-", "-` [=", "[= -`", "`-= [-`", "[-` `-= ", 
+                         "``= --[[", "==` ``=[", "`=` =[=[", "[=[ `=`", "`=[ -`=", 
+                         "-`= `=[", "``-- ==[[", "--`` [[==", "``` ---", "=== [[[[", 
+                         "`- =[ `--", "=[ `- [= ", "`= -[ `= ", "-[ `= -[`"]
+                    ];
+                    return lessonPatterns[levelNum - 1].join(" ");
+                }
+                if (subCategory === 'shift') {
+                    const patterns = [
+                        "F J D K", "S L A :", "G H T Y", "V M B N", "R U E I", 
+                        "W O Q P", "C < X >", "Z ? \" |", "~ { _ } +"
+                    ];
+                    return (patterns[levelNum - 1] + " ").repeat(3).trim();
+                }
+                if (subCategory === 'digital') {
+                    const patterns = [
+                        "5% 6^ 7& 8*", "3# 4$ 9( 0)", "1! 2@ -_ =+"
+                    ];
+                    return (patterns[levelNum - 1] + " ").repeat(3).trim();
+                }
+                if (subCategory === 'numpad') {
+                    const patterns = [
+                        "123456789", "/*-+.0"
+                    ];
+                    return (patterns[levelNum - 1] + " ").repeat(3).trim();
+                }
+                // Fallback for beginner without subCategory (should not happen now)
+                return beginnerWords[levelNum - 1].repeat(5) + " " + beginnerWords[(levelNum) % 20].repeat(3);
+            }
+            
+            // 3. Experience
+            if (category === 'experience') return experienceSentences[levelNum - 1].repeat(3);
+            
+            // 4. Advanced
+            if (category === 'advanced') return advancedText[levelNum - 1];
+            
+            return "";
+        }
+
+        function gameLoop() {
+            if(!state.isPlaying) return; 
+            state.timer--; 
+            document.getElementById('timer').innerText = state.timer + 's';
+            const timeElapsed = state.initialTimer - state.timer; 
+            const timeElapsedMin = timeElapsed / 60;
+            if(timeElapsed > 0) {
+                const correctChars = state.charIndex - state.mistakes; 
+                const wpm = Math.round((correctChars / 5) / timeElapsedMin);
+                document.getElementById('wpm').innerText = wpm < 0 ? 0 : wpm;
+                const totalTyped = state.charIndex + state.mistakes; 
+                const acc = totalTyped > 0 ? Math.round((state.charIndex / totalTyped) * 100) : 100;
+                document.getElementById('acc').innerText = acc + "%";
+            }
+            if(state.timer <= 0) finishGame();
+        }
+
+        function finishGame() {
+            clearInterval(state.interval); 
+            state.isPlaying = false;
+            state.timerStarted = false;
+            
+            const timeElapsed = state.initialTimer - state.timer; 
+            const timeElapsedMin = timeElapsed > 0 ? timeElapsed / 60 : 1/60;
+            const correctChars = state.charIndex - state.mistakes; 
+            const wpm = Math.round((correctChars / 5) / timeElapsedMin); 
+            const acc = Math.round((state.charIndex / (state.charIndex + state.mistakes)) * 100) || 0;
+            
+            document.getElementById('res-wpm').innerText = wpm; 
+            document.getElementById('res-acc').innerText = acc + "%";
+            
+            // Set result message based on performance
+            const resultMsg = document.getElementById('result-message');
+            if(acc >= 95 && wpm >= state.selectedWPM) {
+                resultMsg.textContent = "🌟 Excellent! You're a typing master!";
+            } else if(acc >= 80) {
+                resultMsg.textContent = "👏 Great job! Keep practicing!";
+            } else if(acc >= 60) {
+                resultMsg.textContent = "👍 Good effort! Practice more!";
+            } else {
+                resultMsg.textContent = "💪 Keep trying! You'll improve!";
+            }
+            
+            // Check if there's a next lesson
+            const nextBtn = document.getElementById('next-lesson-btn');
+            if(hasNextLesson()) {
+                nextBtn.style.display = 'flex';
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.style.display = 'none';
+            }
+            
+            // Show/hide certificate area
+            if(state.isFinal) {
+                document.getElementById('cert-area').classList.remove('hidden');
+                nextBtn.style.display = 'none';
+            } else {
+                document.getElementById('cert-area').classList.add('hidden');
+            }
+            
+            // Trigger confetti animation
+            createConfetti();
+            
+            switchView('result');
+        }
+        
+        // Check if there's a next lesson available
+        function hasNextLesson() {
+            if(state.isFinal) return false;
+            
+            const config = state.parentCategory === 'intro' ? introConfig : 
+                          state.parentCategory === 'beginner' ? beginnerConfig : null;
+            
+            if(config && state.subCategory) {
+                const maxLessons = config[state.subCategory]?.count || 0;
+                return state.lesson < maxLessons;
+            } else if(state.parentCategory === 'experience') {
+                return state.lesson < 20;
+            } else if(state.parentCategory === 'advanced') {
+                return state.lesson < 17;
+            }
+            return false;
+        }
+        
+        // Go to next lesson
+        function goToNextLesson() {
+            if(hasNextLesson()) {
+                startLesson(state.lesson + 1);
+            }
+        }
+        
+        // Create confetti animation
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            container.innerHTML = ''; // Clear previous
+            
+            const colors = ['#7aa2f7', '#bb9af7', '#9ece6a', '#f7768e', '#ff9e64', '#7dcfff', '#c0caf5'];
+            const shapes = ['■', '●', '▲', '★', '◆'];
+            
+            for(let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.fontSize = (Math.random() * 15 + 8) + 'px';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.animationDelay = (Math.random() * 2) + 's';
+                confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                container.appendChild(confetti);
+            }
+            
+            // Remove confetti after animation
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 6000);
+        }
+
+        function updateKeyGuide() {
+            document.querySelectorAll('.key').forEach(el => el.classList.remove('next-key-glow'));
+            if(state.charIndex < state.text.length) {
+                const char = state.text[state.charIndex];
+                const lowerChar = char.toLowerCase();
+                
+                // Constraint: Don't highlight if char is special unicode (to prevent bugs/missing keys)
+                // Simple check: if char length > 1 or char code is high, skip highlight unless it's standard punctuation
+                const isSpecialUnicode = [...char].some(c => c.charCodeAt(0) > 127);
+                
+                if (!isSpecialUnicode) {
+                    const isUpper = char !== lowerChar && /[a-z]/i.test(char);
+                    const isSymbol = "!@#$%^&*()_+{}|:\"<>?~".includes(char);
+                    if (isUpper || isSymbol) {
+                        const shiftKey = document.querySelector(`.key[data-key="Shift"]`);
+                        if(shiftKey) shiftKey.classList.add('next-key-glow');
+                    }
+                    const keyEl = document.querySelector(`.key[data-key="${lowerChar}"]`);
+                    if(keyEl) keyEl.classList.add('next-key-glow');
+                }
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if(!state.isPlaying) return;
+            
+            // Start timer on first key press
+            if(!state.timerStarted && !["Shift", "Control", "Alt", "CapsLock", "Meta", "Escape"].includes(e.key)) {
+                state.timerStarted = true;
+                state.startTime = Date.now();
+                document.getElementById('start-prompt').style.display = 'none';
+                document.getElementById('timer-box').style.opacity = '1';
+                state.interval = setInterval(gameLoop, 1000);
+                
+                // Auto-close menu if open
+                const menuPanel = document.getElementById('menu-panel');
+                const menuBtn = document.getElementById('menu-dots-btn');
+                if(menuPanel.classList.contains('active')) {
+                    menuPanel.classList.remove('active');
+                    menuBtn.classList.remove('active');
+                }
+            }
+            
+            if(e.key === " ") e.preventDefault();
+            const keyEl = document.querySelector(`.key[data-key="${e.key}"]`) || document.querySelector(`.key[data-key="${e.key.toLowerCase()}"]`);
+            if(keyEl) keyEl.classList.add('active');
+            
+            if(e.key === "Backspace") {
+                if(state.charIndex > 0) {
+                    state.charIndex--; 
+                    const chars = document.querySelectorAll('.char');
+                    chars[state.charIndex].className = 'char'; 
+                    chars[state.charIndex+1]?.classList.remove('current'); 
+                    chars[state.charIndex].classList.add('current'); 
+                    updateKeyGuide();
+                    chars[state.charIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+            
+            if (["Shift", "Control", "Alt", "CapsLock", "Meta"].includes(e.key)) return;
+            if (e.key.length > 1) return;
+            
+            const chars = document.querySelectorAll('.char');
+            if(state.charIndex < chars.length) {
+                const currentChar = chars[state.charIndex];
+                const expectedChar = currentChar.innerText;
+                
+                // Case-sensitive and exact character comparison
+                // Uppercase letters (A-Z) and special characters (!@#$%^&* etc.) require exact match
+                if (e.key === expectedChar) {
+                    currentChar.className = 'char correct';
+                    createParticle(currentChar);
+                    state.charIndex++;
+                } else {
+                    currentChar.className = 'char incorrect';
+                    state.mistakes++;
+                    state.charIndex++;
+                    triggerShake();
+                }
+                
+                if(state.charIndex >= chars.length) { finishGame(); return; }
+                if(state.charIndex < chars.length) { 
+                    chars[state.charIndex].classList.add('current'); 
+                    updateKeyGuide(); 
+                    chars[state.charIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            const keyEl = document.querySelector(`.key[data-key="${e.key}"]`) || document.querySelector(`.key[data-key="${e.key.toLowerCase()}"]`);
+            if(keyEl) keyEl.classList.remove('active');
+        });
+
+        function changeTheme(theme) { document.documentElement.setAttribute('data-theme', theme); }
+        function changeFontSize(size) { 
+            const fontSize = size + 'rem';
+            document.documentElement.style.setProperty('--game-font-size', fontSize);
+            // Update the display value
+            const valueDisplay = document.getElementById('text-size-value');
+            if(valueDisplay) valueDisplay.textContent = fontSize;
+        }
+        function changeWPM(wpm) { 
+            state.selectedWPM = parseInt(wpm); 
+            // If game is not started yet, recalculate timer
+            if(state.isPlaying && !state.timerStarted) {
+                const calculatedTime = calculateTimer(state.text.length, state.selectedWPM);
+                state.timer = calculatedTime;
+                state.initialTimer = calculatedTime;
+                document.getElementById('timer').innerText = state.timer + 's';
+            }
+        }
+        
+        // --- 3-DOT MENU FUNCTIONS ---
+        function toggleMenu() {
+            const menuPanel = document.getElementById('menu-panel');
+            const menuBtn = document.getElementById('menu-dots-btn');
+            menuPanel.classList.toggle('active');
+            menuBtn.classList.toggle('active');
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const menuPanel = document.getElementById('menu-panel');
+            const menuBtn = document.getElementById('menu-dots-btn');
+            if (!menuPanel.contains(e.target) && !menuBtn.contains(e.target)) {
+                menuPanel.classList.remove('active');
+                menuBtn.classList.remove('active');
+            }
+        });
+        
+        // --- BACKGROUND WALLPAPER FUNCTIONS ---
+        function showNotification(message, type = 'success') {
+            const notif = document.getElementById('notification');
+            const notifText = document.getElementById('notif-text');
+            const notifIcon = notif.querySelector('.notif-icon');
+            
+            notifText.textContent = message;
+            notif.className = 'notification-toast ' + type;
+            notifIcon.textContent = type === 'success' ? '✓' : '✗';
+            
+            notif.classList.add('show');
+            
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 3000);
+        }
+        
+        function handleBgUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const fileURL = URL.createObjectURL(file);
+            const videoEl = document.getElementById('custom-bg-video');
+            const imageEl = document.getElementById('custom-bg-image');
+            
+            // Check if it's a video or image
+            if (file.type.startsWith('video/')) {
+                videoEl.src = fileURL;
+                videoEl.classList.add('active');
+                imageEl.classList.remove('active');
+                imageEl.src = '';
+                document.body.classList.add('has-custom-bg');
+                showNotification('🎬 Video background applied successfully!', 'success');
+            } else if (file.type.startsWith('image/')) {
+                imageEl.src = fileURL;
+                imageEl.classList.add('active');
+                videoEl.classList.remove('active');
+                videoEl.src = '';
+                videoEl.pause();
+                document.body.classList.add('has-custom-bg');
+                showNotification('🖼️ Image background applied successfully!', 'success');
+            } else {
+                showNotification('❌ Invalid file type!', 'error');
+            }
+            
+            // Close menu after upload
+            document.getElementById('menu-panel').classList.remove('active');
+            document.getElementById('menu-dots-btn').classList.remove('active');
+        }
+        
+        function clearCustomBackground() {
+            const videoEl = document.getElementById('custom-bg-video');
+            const imageEl = document.getElementById('custom-bg-image');
+            
+            videoEl.src = '';
+            videoEl.classList.remove('active');
+            imageEl.src = '';
+            imageEl.classList.remove('active');
+            document.body.classList.remove('has-custom-bg');
+            showNotification('🗑️ Custom background removed!', 'success');
+        }
+        function createParticle(element) {
+            const rect = element.getBoundingClientRect(); 
+            const particle = document.createElement('div'); 
+            particle.className = 'particle';
+            const size = Math.random() * 6 + 4; 
+            particle.style.width = `${size}px`; 
+            particle.style.height = `${size}px`;
+            particle.style.left = `${rect.left + rect.width/2}px`; 
+            particle.style.top = `${rect.top}px`;
+            document.body.appendChild(particle); 
+            setTimeout(() => particle.remove(), 1000);
+        }
+        function triggerShake() {
+            const container = document.getElementById('text-container');
+            container.classList.remove('shake'); 
+            void container.offsetWidth; 
+            container.classList.add('shake');
+            setTimeout(() => { container.classList.remove('shake'); }, 300);
+        }
+
+        // --- CERTIFICATE GENERATOR ---
+        function downloadCert() {
+            const canvas = document.getElementById('certCanvas');
+            const ctx = canvas.getContext('2d');
+            const name = document.getElementById('player-name').value;
+            const wpm = document.getElementById('res-wpm').innerText;
+            const acc = document.getElementById('res-acc').innerText;
+
+            ctx.fillStyle = "#fdfbf7"; 
+            ctx.fillRect(0,0, canvas.width, canvas.height);
+            for(let i=0; i<3000; i++) {
+                ctx.fillStyle = Math.random() > 0.5 ? "rgba(139,69,19,0.03)" : "rgba(0,0,0,0.01)";
+                ctx.fillRect(Math.random()*canvas.width, Math.random()*canvas.height, 2, 2);
+            }
+
+            const cx = canvas.width / 2; 
+            const cy = canvas.height / 2;
+            ctx.lineWidth = 10; 
+            ctx.strokeStyle = "#c5a059"; 
+            ctx.strokeRect(25, 25, canvas.width-50, canvas.height-50);
+            ctx.lineWidth = 4; 
+            ctx.strokeStyle = "#5c4033"; 
+            ctx.strokeRect(40, 40, canvas.width-80, canvas.height-80);
+            ctx.fillStyle = "#c5a059";
+            [[50, 50], [canvas.width-50, 50], [50, canvas.height-50], [canvas.width-50, canvas.height-50]].forEach(pos => {
+                ctx.beginPath(); 
+                ctx.arc(pos[0], pos[1], 8, 0, Math.PI*2); 
+                ctx.fill();
+            });
+
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#1a1a1a"; 
+            ctx.font = "bold 55px 'Cinzel', serif";
+            ctx.fillText("CERTIFICATE", cx, 130);
+            ctx.fillStyle = "#555"; 
+            ctx.font = "italic 25px 'Playfair Display', serif";
+            ctx.fillText("OF COMPLETION", cx, 165);
+            ctx.lineWidth = 1; 
+            ctx.strokeStyle = "#c5a059";
+            ctx.beginPath(); 
+            ctx.moveTo(cx-200, 180); 
+            ctx.lineTo(cx+200, 180); 
+            ctx.stroke();
+
+            ctx.fillStyle = "#333"; 
+            ctx.font = "24px 'Inter', sans-serif";
+            ctx.fillText("This document is proudly presented to", cx, 240);
+            ctx.fillStyle = "#000"; 
+            ctx.font = "bold 60px 'Playfair Display', serif";
+            ctx.fillText(name, cx, 320);
+            ctx.beginPath(); 
+            ctx.moveTo(cx-250, 335); 
+            ctx.lineTo(cx+250, 335); 
+            ctx.stroke();
+            ctx.fillStyle = "#444"; 
+            ctx.font = "24px 'Inter', sans-serif";
+            ctx.fillText("For successfully demonstrating mastery in", cx, 390);
+            ctx.fillText("the Final Typing Examination.", cx, 425);
+
+            const boxX = 250, boxY = 460, boxW = 500, boxH = 90;
+            ctx.fillStyle = "rgba(197, 160, 89, 0.15)"; 
+            ctx.fillRect(boxX, boxY, boxW, boxH);
+            ctx.strokeStyle = "#c5a059"; 
+            ctx.lineWidth = 2; 
+            ctx.strokeRect(boxX, boxY, boxW, boxH);
+            ctx.font = "bold 30px 'Cinzel', serif"; 
+            ctx.fillStyle = "#8b4513";
+            ctx.fillText(`WPM: ${wpm}`, cx - 120, 520);
+            ctx.fillText(`Accuracy: ${acc}`, cx + 120, 520);
+
+            const d = new Date();
+            ctx.fillStyle = "#666"; 
+            ctx.font = "18px 'Inter', sans-serif";
+            ctx.fillText(`Date: ${d.toLocaleDateString()}`, 200, 650);
+            ctx.fillText("Authorized Signature", 800, 650);
+            ctx.beginPath(); 
+            ctx.moveTo(650, 655); 
+            ctx.lineTo(950, 655); 
+            ctx.stroke();
+
+            ctx.save(); 
+            ctx.translate(canvas.width - 100, 650); 
+            ctx.rotate(-0.2);
+            ctx.beginPath(); 
+            ctx.arc(0, 0, 70, 0, 2 * Math.PI);
+            ctx.fillStyle = "rgba(220, 20, 60, 0.15)"; 
+            ctx.fill();
+            ctx.lineWidth = 4; 
+            ctx.strokeStyle = "#800020"; 
+            ctx.stroke();
+            ctx.rotate(0.2); 
+            ctx.translate(-canvas.width + 100, -650);
+            ctx.fillStyle = "#800020"; 
+            ctx.textAlign = "center"; 
+            ctx.font = "bold 14px 'Cinzel', serif"; 
+            ctx.fillText("OFFICIAL", canvas.width - 100, 645); 
+            ctx.fillText("SEAL", canvas.width - 100, 665); 
+            ctx.restore();
+
+            const link = document.createElement('a');
+            link.download = `Certificate_${name}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+    </script>
+</body>
+</html>                                                                                                                                                                                                                                                                                                                                                                 
